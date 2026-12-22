@@ -20,7 +20,10 @@ The Taylor verification also uses Python 3 with h5py, NumPy and SciPy.
 The binaries are `build/flow/src/mglet` and `build/particles/src/mglet`.
 The reference inputs default to `../../Archive/MGLET-Taylor/runs/`.
 Set `MGLET_TAYLOR_CASES_DIR` to use a different location.
-Each Taylor run creates a fresh directory under `runs/`. The Eulerian solver
+Each Taylor run creates a fresh directory under `../results/` named with its
+UTC start time, for example `taylor_2026-12-22__10-48-28`. Runs started in the
+same second get a numeric suffix.
+Set `MGLET_RESULTS_DIR` to use a different output location. The Eulerian solver
 writes `field/fields.h5`, then the particle solver reads a copy of that field
 with the matching grid. The particle directory contains the solver log,
 snapshots, and the sampled velocities from the existing Taylor case checker.
